@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ مغامرة الكهرباء التعليمية ⚡</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .game-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            animation: slideDown 0.6s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header-card h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .stat-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1em;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .level-selector {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+        
+        .level-title {
+            text-align: center;
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .level-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .level-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .level-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .level-card:hover::before {
+            opacity: 1;
+        }
+        
+        .level-card:hover {
+            transform: scale(1.08) rotate(-2deg);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+            border-color: #667eea;
+        }
+        
+        .level-card:hover .level-content {
+            color: white;
+        }
+        
+        .level-content {
+            position: relative;
+            z-index: 1;
+            transition: color 0.3s;
+        }
+        
+        .level-emoji {
+            font-size: 4em;
+            margin-bottom: 15px;
+            display: block;
+            animation: bounce 1s ease infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .level-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .level-desc {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+        
+        .level-questions {
+            font-size: 0.9em;
+            margin-top: 10px;
+            padding: 8px 15px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            display: inline-block;
+        }
+        
+        .question-container {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .progress-section {
+            margin-bottom: 30px;
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            color: #666;
+        }
+        
+        .progress-bar-container {
+            width: 100%;
+            height: 20px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            transition: width 0.5s ease;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.3) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .question-box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 35px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border-right: 6px solid #667eea;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+        
+        .question-text {
+            font-size: 1.4em;
+            color: #333;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+        
+        .question-image {
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .circuit-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        
+        .answers-grid {
+            display: grid;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .answer-option {
+            background: white;
+            padding: 25px 30px;
+            border-radius: 15px;
+            border: 3px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .answer-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            transform: scaleY(0);
+            transition: transform 0.3s;
+        }
+        
+        .answer-option:hover {
+            transform: translateX(-10px);
+            border-color: #667eea;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .answer-option:hover::before {
+            transform: scaleY(1);
+        }
+        
+        .answer-letter {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+            flex-shrink: 0;
+        }
+        
+        .answer-option.selected {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+            transform: scale(1.03);
+        }
+        
+        .answer-option.selected .answer-letter {
+            background: white;
+            color: #667eea;
+        }
+        
+        .answer-option.correct {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            border-color: #11998e;
+            animation: correctPulse 0.6s;
+        }
+        
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .answer-option.correct .answer-letter {
+            background: white;
+            color: #11998e;
+        }
+        
+        .answer-option.wrong {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            color: white;
+            border-color: #eb3349;
+            animation: shake 0.5s;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-15px); }
+            75% { transform: translateX(15px); }
+        }
+        
+        .answer-option.wrong .answer-letter {
+            background: white;
+            color: #eb3349;
+        }
+        
+        .answer-option:disabled {
+            cursor: not-allowed;
+        }
+        
+        .feedback-box {
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            font-size: 1.2em;
+            animation: slideInUp 0.5s;
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .feedback-box.correct {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+            border: 3px solid #28a745;
+        }
+        
+        .feedback-box.wrong {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            color: #721c24;
+            border: 3px solid #dc3545;
+        }
+        
+        .feedback-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: rotate 0.6s;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg) scale(0); }
+            to { transform: rotate(360deg) scale(1); }
+        }
+        
+        .feedback-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .feedback-explanation {
+            line-height: 1.8;
+        }
+        
+        .buttons-row {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 18px 40px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-family: 'Tajawal', sans-serif;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #868f96 0%, #596164 100%);
+            color: white;
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .result-container {
+            background: white;
+            border-radius: 25px;
+            padding: 50px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            text-align: center;
+            animation: zoomIn 0.6s;
+        }
+        
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .result-emoji {
+            font-size: 8em;
+            margin-bottom: 20px;
+            animation: bounce 1s ease infinite;
+        }
+        
+        .result-title {
+            font-size: 3em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .result-score {
+            font-size: 5em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 30px 0;
+        }
+        
+        .result-message {
+            font-size: 1.5em;
+            color: #666;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+        
+        .result-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .result-detail-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+        }
+        
+        .result-detail-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .result-detail-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .result-detail-label {
+            font-size: 1em;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            position: fixed;
+            animation: confetti-fall 3s linear forwards;
+        }
+        
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .timer-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2em;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(245, 87, 108, 0.4);
+            animation: timerPulse 1s ease-in-out infinite;
+        }
+        
+        @keyframes timerPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .timer-warning {
+            animation: timerShake 0.5s ease-in-out infinite;
+        }
+        
+        @keyframes timerShake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            75% { transform: rotate(5deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .header-card h1 {
+                font-size: 2em;
+            }
+            
+            .levels-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .result-emoji {
+                font-size: 5em;
+            }
+            
+            .result-title {
+                font-size: 2em;
+            }
+            
+            .result-score {
+                font-size: 3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <div class="header-card">
+            <h1>⚡ مغامرة الكهرباء التعليمية ⚡</h1>
+            <p style="font-size: 1.3em;">استعدي للامتحان بطريقة ممتعة ومشوقة!</p>
+        </div>
+
+        <!-- Stats Dashboard -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-label">النقاط الكلية</div>
+                <div class="stat-value" id="total-score">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-label">المستوى الحالي</div>
+                <div class="stat-value" id="current-level">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-label">نسبة النجاح</div>
+                <div class="stat-value" id="success-rate">0%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⏱️</div>
+                <div class="stat-label" id="timer-label">الوقت</div>
+                <div class="timer-circle" id="timer-display">
+                    <span id="timer-value">--</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Level Selector Screen -->
+        <div id="level-selector" class="level-selector">
+            <h2 class="level-title">🎯 اختاري المستوى للبدء</h2>
+            <div class="levels-grid">
+                <div class="level-card" onclick="startLevel('basics')">
+                    <div class="level-content">
+                        <span class="level-emoji">💡</span>
+                        <div class="level-name">أساسيات الكهرباء</div>
+                        <div class="level-desc">الدائرة الكهربائية والموصلات والعوازل</div>
+                        <div class="level-questions">10 أسئلة</div>
+                    </div>
+                </div>
+                
+                <div class="level-card" onclick="startLevel('components')">
+                    <div class="level-content">
+                        <span class="level-emoji">🔋</span>
+                        <div class="level-name">المكونات الكهربائية</div>
+                        <div class="level-desc">البطارية، المصباح، المفتاح، والأسلاك</div>
+                        <div class="level-questions">8 أسئلة</div>
+                    </div>
+                </div>
+                
+                <div class="level-card" onclick="startLevel('circuits')">
+                    <div class="level-content">
+                        <span class="level-emoji">🔗</span>
+                        <div class="level-name">أنواع التوصيل</div>
+                        <div class="level-desc">التوصيل على التوالي والتوازي</div>
+                        <div class="level-questions">8 أسئلة</div>
+                    </div>
+                </div>
+                
+                <div class="level-card" onclick="startLevel('safety')">
+                    <div class="level-content">
+                        <span class="level-emoji">⚠️</span>
+                        <div class="level-name">السلامة الكهربائية</div>
+                        <div class="level-desc">قواعد الأمان والاستخدام الآمن</div>
+                        <div class="level-questions">6 أسئلة</div>
+                    </div>
+                </div>
+                
+                <div class="level-card" onclick="startLevel('exam')">
+                    <div class="level-content">
+                        <span class="level-emoji">📝</span>
+                        <div class="level-name">امتحان شامل</div>
+                        <div class="level-desc">اختبار كامل يشمل جميع الدروس</div>
+                        <div class="level-questions">20 سؤال</div>
+                    </div>
+                </div>
+                
+                <div class="level-card" onclick="startLevel('quick')">
+                    <div class="level-content">
+                        <span class="level-emoji">⚡</span>
+                        <div class="level-name">تحدي السرعة</div>
+                        <div class="level-desc">أسئلة سريعة - 10 ثوانٍ لكل سؤال!</div>
+                        <div class="level-questions">15 سؤال</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question Screen -->
+        <div id="question-screen" class="hidden">
+            <div class="question-container">
+                <div class="progress-section">
+                    <div class="progress-info">
+                        <span id="progress-text">السؤال 1 من 10</span>
+                        <span id="score-text">النقاط: 0</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="progress-bar"></div>
+                    </div>
+                </div>
+
+                <div class="question-box">
+                    <span class="question-number" id="question-number">السؤال 1</span>
+                    <div class="question-text" id="question-text"></div>
+                    <div class="question-image" id="question-image"></div>
+                </div>
+
+                <div class="answers-grid" id="answers-container"></div>
+
+                <div id="feedback-container"></div>
+
+                <div class="buttons-row">
+                    <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()" disabled>
+                        السؤال التالي ⬅️
+                    </button>
+                    <button class="btn btn-secondary" onclick="backToLevels()">
+                        🏠 العودة للمستويات
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="hidden">
+            <div class="result-container">
+                <div class="result-emoji" id="result-emoji"></div>
+                <h2 class="result-title" id="result-title">مبروك!</h2>
+                <div class="result-score" id="result-score-display"></div>
+                <div class="result-message" id="result-message"></div>
+                
+                <div class="result-details">
+                    <div class="result-detail-card">
+                        <div class="result-detail-icon">✅</div>
+                        <div class="result-detail-value" id="correct-count">0</div>
+                        <div class="result-detail-label">إجابات صحيحة</div>
+                    </div>
+                    <div class="result-detail-card">
+                        <div class="result-detail-icon">❌</div>
+                        <div class="result-detail-value" id="wrong-count">0</div>
+                        <div class="result-detail-label">إجابات خاطئة</div>
+                    </div>
+                    <div class="result-detail-card">
+                        <div class="result-detail-icon">⏱️</div>
+                        <div class="result-detail-value" id="time-taken">0</div>
+                        <div class="result-detail-label">الوقت المستغرق</div>
+                    </div>
+                    <div class="result-detail-card">
+                        <div class="result-detail-icon">📈</div>
+                        <div class="result-detail-value" id="final-percentage">0%</div>
+                        <div class="result-detail-label">النسبة المئوية</div>
+                    </div>
+                </div>
+
+                <div class="buttons-row">
+                    <button class="btn btn-success" onclick="restartLevel()">
+                        🔄 إعادة المستوى
+                    </button>
+                    <button class="btn btn-primary" onclick="backToLevels()">
+                        🏠 المستويات الأخرى
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game State
+        let currentLevel = '';
+        let questions = [];
+        let currentQuestionIndex = 0;
+        let levelScore = 0;
+        let totalScore = 0;
+        let correctAnswers = 0;
+        let wrongAnswers = 0;
+        let timer = null;
+        let timeLeft = 0;
+        let timePerQuestion = 30;
+        let levelStartTime = 0;
+        let totalTimeTaken = 0;
+
+        // Questions Database
+        const questionsDatabase = {
+            basics: [
+                {
+                    q: "ما هي الدائرة الكهربائية؟",
+                    options: [
+                        "مسار مغلق يسري فيه التيار الكهربائي من المصدر ويعود إليه",
+                        "جهاز يستخدم لتوليد الكهرباء فقط",
+                        "مصدر للطاقة الكهربائية",
+                        "أداة لقياس شدة التيار الكهربائي"
+                    ],
+                    correct: 0,
+                    explanation: "✨ الدائرة الكهربائية هي مسار مغلق كامل يسمح بسريان التيار الكهربائي من مصدر الطاقة (البطارية) عبر المكونات ويعود إلى المصدر مرة أخرى."
+                },
+                {
+                    q: "لماذا يجب أن تكون الدائرة الكهربائية مغلقة؟",
+                    options: [
+                        "لحمايتها من التلف",
+                        "لكي يسري التيار الكهربائي فيها",
+                        "لتوفير الطاقة",
+                        "لتسهيل إصلاحها"
+                    ],
+                    correct: 1,
+                    explanation: "💡 التيار الكهربائي يحتاج لمسار مغلق متصل لكي يسري. إذا كان هناك قطع في الدائرة، لن يتمكن التيار من السريان."
+                },
+                {
+                    q: "أي من المواد التالية موصل جيد للكهرباء؟",
+                    options: [
+                        "الخشب",
+                        "البلاستيك",
+                        "النحاس",
+                        "المطاط"
+                    ],
+                    correct: 2,
+                    explanation: "⚡ النحاس معدن موصل ممتاز للكهرباء ولذلك يُستخدم بكثرة في صناعة الأسلاك الكهربائية والكابلات."
+                },
+                {
+                    q: "ما هي المادة العازلة للكهرباء؟",
+                    options: [
+                        "الحديد",
+                        "الألومنيوم",
+                        "المطاط",
+                        "النحاس"
+                    ],
+                    correct: 2,
+                    explanation: "🛡️ المطاط مادة عازلة ممتازة لا تسمح بمرور التيار الكهربائي، ولذلك يُستخدم لعزل الأسلاك الكهربائية لحمايتنا من الصدمات."
+                },
+                {
+                    q: "لماذا تُغلف الأسلاك الكهربائية بمواد عازلة مثل البلاستيك؟",
+                    options: [
+                        "لجعلها أجمل في الشكل",
+                        "لحمايتنا من الصدمة الكهربائية",
+                        "لتوفير المال",
+                        "لتسهيل نقلها"
+                    ],
+                    correct: 1,
+                    explanation: "🔒 المواد العازلة مثل البلاستيك تمنع التيار الكهربائي من الوصول إلينا، مما يحمينا من الصدمات الكهربائية الخطيرة."
+                },
+                {
+                    q: "أي مما يلي يُعتبر موصلاً للكهرباء؟",
+                    options: [
+                        "الزجاج",
+                        "الحديد",
+                        "الورق",
+                        "الخشب"
+                    ],
+                    correct: 1,
+                    explanation: "🔧 الحديد معدن موصل جيد للكهرباء، وجميع المعادن تقريباً موصلات جيدة."
+                },
+                {
+                    q: "ما هو الفرق بين الموصل والعازل؟",
+                    options: [
+                        "الموصل يسمح بمرور الكهرباء والعازل يمنعها",
+                        "الموصل أغلى من العازل",
+                        "الموصل أخف وزناً من العازل",
+                        "لا يوجد فرق بينهما"
+                    ],
+                    correct: 0,
+                    explanation: "🎯 الموصل يسمح للتيار الكهربائي بالمرور خلاله (مثل المعادن)، بينما العازل يمنع مرور التيار (مثل المطاط والبلاستيك)."
+                },
+                {
+                    q: "لماذا الماء المالح موصل للكهرباء بينما الماء النقي ليس كذلك؟",
+                    options: [
+                        "لأن الأملاح تساعد على نقل الكهرباء",
+                        "لأن الماء المالح أثقل",
+                        "لأن الماء النقي شفاف",
+                        "لا يوجد فرق بينهما"
+                    ],
+                    correct: 0,
+                    explanation: "🌊 الأملاح الذائبة في الماء تجعله موصلاً جيداً للكهرباء، لذلك لمس الأجهزة الكهربائية بأيدٍ مبللة خطر جداً!"
+                },
+                {
+                    q: "أي من هذه المواد تُستخدم في صنع الأسلاك الكهربائية؟",
+                    options: [
+                        "الخشب",
+                        "النحاس أو الألومنيوم",
+                        "المطاط",
+                        "الزجاج"
+                    ],
+                    correct: 1,
+                    explanation: "🔌 النحاس والألومنيوم من أفضل الموصلات الكهربائية، لذلك تُصنع منهما الأسلاك الكهربائية."
+                },
+                {
+                    q: "ماذا يحدث إذا استخدمنا مادة عازلة بدلاً من الموصل في صنع الأسلاك؟",
+                    options: [
+                        "ستعمل الدائرة بشكل أفضل",
+                        "لن يمر التيار الكهربائي",
+                        "ستوفر الكهرباء",
+                        "لا شيء يحدث"
+                    ],
+                    correct: 1,
+                    explanation: "⛔ إذا كانت الأسلاك من مادة عازلة، لن يستطيع التيار الكهربائي المرور، وبالتالي لن تعمل الدائرة الكهربائية!"
+                }
+            ],
+            components: [
+                {
+                    q: "ما هي وظيفة البطارية في الدائرة الكهربائية؟",
+                    options: [
+                        "تخزين الضوء",
+                        "توفير الطاقة الكهربائية (مصدر الطاقة)",
+                        "إضاءة المصباح",
+                        "توصيل الأسلاك"
+                    ],
+                    correct: 1,
+                    explanation: "🔋 البطارية هي مصدر الطاقة في الدائرة، تحول الطاقة الكيميائية إلى طاقة كهربائية لتشغيل المكونات."
+                },
+                {
+                    q: "ما هي وظيفة المفتاح الكهربائي؟",
+                    options: [
+                        "توليد الكهرباء",
+                        "فتح وإغلاق الدائرة الكهربائية",
+                        "تخزين الطاقة",
+                        "قياس التيار"
+                    ],
+                    correct: 1,
+                    explanation: "🔘 المفتاح الكهربائي يتحكم في فتح وإغلاق الدائرة، عندما يُغلق المفتاح يسري التيار، وعندما يُفتح ينقطع التيار."
+                },
+                {
+                    q: "ما هي وظيفة المصباح في الدائرة الكهربائية؟",
+                    options: [
+                        "توليد الكهرباء",
+                        "تحويل الطاقة الكهربائية إلى ضوء وحرارة",
+                        "تخزين الطاقة",
+                        "التحكم في التيار"
+                    ],
+                    correct: 1,
+                    explanation: "💡 المصباح يحول الطاقة الكهربائية إلى طاقة ضوئية (نور) وحرارية (حرارة)، لذلك يُضيء ويسخن عند تشغيله."
+                },
+                {
+                    q: "ما هي وظيفة الأسلاك في الدائرة الكهربائية؟",
+                    options: [
+                        "توليد الكهرباء",
+                        "توصيل الكهرباء بين المكونات",
+                        "إطفاء المصابيح",
+                        "تخزين الطاقة"
+                    ],
+                    correct: 1,
+                    explanation: "🔌 الأسلاك الكهربائية توصل التيار الكهربائي من مكون لآخر في الدائرة، وهي مصنوعة من مواد موصلة مثل النحاس."
+                },
+                {
+                    q: "أي من هذه الأدوات تُستخدم لحماية الدائرة من التيار الزائد؟",
+                    options: [
+                        "المفتاح العادي",
+                        "البطارية",
+                        "الفيوز (المنصهر)",
+                        "المصباح"
+                    ],
+                    correct: 2,
+                    explanation: "🛡️ الفيوز (المنصهر) ينصهر ويقطع التيار تلقائياً عندما يزداد التيار عن الحد الآمن، فيحمي الدائرة والأجهزة من التلف أو الحريق."
+                },
+                {
+                    q: "كم عدد أقطاب البطارية؟",
+                    options: [
+                        "قطب واحد",
+                        "قطبان (موجب وسالب)",
+                        "ثلاثة أقطاب",
+                        "أربعة أقطاب"
+                    ],
+                    correct: 1,
+                    explanation: "➕➖ البطارية لها قطبان: قطب موجب (+) وقطب سالب (-)، ويجب توصيلهما بشكل صحيح لتعمل الدائرة."
+                },
+                {
+                    q: "ماذا يحدث إذا أزلنا المصباح من دائرة كهربائية مغلقة؟",
+                    options: [
+                        "تستمر الدائرة في العمل بشكل عادي",
+                        "تصبح الدائرة مفتوحة وينقطع التيار",
+                        "تعمل البطارية بشكل أفضل",
+                        "لا يحدث شيء"
+                    ],
+                    correct: 1,
+                    explanation: "⚠️ إزالة أي مكون من الدائرة يجعلها مفتوحة (غير مكتملة)، وبالتالي ينقطع مسار التيار الكهربائي."
+                },
+                {
+                    q: "لماذا يسخن المصباح عند إضاءته؟",
+                    options: [
+                        "بسبب خطأ في التصنيع",
+                        "لأنه يحول الطاقة الكهربائية إلى ضوء وحرارة",
+                        "لأن البطارية ساخنة",
+                        "لا يسخن المصباح أبداً"
+                    ],
+                    correct: 1,
+                    explanation: "🔥 المصباح يحول الطاقة الكهربائية إلى نوعين من الطاقة: ضوء (نور) وحرارة، لذلك تشعرين بسخونته عند لمسه."
+                }
+            ],
+            circuits: [
+                {
+                    q: "في التوصيل على التوالي، إذا انطفأ مصباح واحد، ماذا يحدث للمصابيح الأخرى؟",
+                    options: [
+                        "تبقى مضاءة بشكل عادي",
+                        "تنطفئ جميع المصابيح",
+                        "يزداد سطوعها",
+                        "تومض بشكل متقطع"
+                    ],
+                    correct: 1,
+                    explanation: "🔗 في التوصيل على التوالي، جميع المكونات متصلة في مسار واحد متتابع، فإذا تعطل مكون واحد ينقطع التيار عن الجميع."
+                },
+                {
+                    q: "في التوصيل على التوازي، إذا انطفأ مصباح واحد، ماذا يحدث للمصابيح الأخرى؟",
+                    options: [
+                        "تنطفئ جميعاً",
+                        "تبقى مضاءة لأن لكل منها مسار مستقل",
+                        "يقل سطوعها",
+                        "تومض بشكل متقطع"
+                    ],
+                    correct: 1,
+                    explanation: "✨ في التوصيل على التوازي، كل مصباح له مساره الخاص المستقل، فإذا تعطل أحدها تستمر الأخرى بالعمل."
+                },
+                {
+                    q: "أي نوع من التوصيل يُستخدم في منازلنا؟",
+                    options: [
+                        "التوصيل على التوالي",
+                        "التوصيل على التوازي",
+                        "لا يوجد توصيل",
+                        "مزيج من الاثنين"
+                    ],
+                    correct: 1,
+                    explanation: "🏠 نستخدم التوصيل على التوازي في المنازل حتى تعمل كل غرفة ومصباح بشكل مستقل، فإذا انطفأ أحدها لا تتأثر الأخرى."
+                },
+                {
+                    q: "في التوصيل على التوالي، كيف يكون سطوع المصابيح؟",
+                    options: [
+                        "جميعها ساطعة جداً",
+                        "أقل سطوعاً لأن الطاقة موزعة عليها",
+                        "متفاوتة بشكل عشوائي",
+                        "لا تضيء أبداً"
+                    ],
+                    correct: 1,
+                    explanation: "📉 في التوصيل على التوالي، الجهد (فرق الجهد) يتوزع على جميع المصابيح، فيكون سطوع كل مصباح أقل."
+                },
+                {
+                    q: "في التوصيل على التوازي، كيف يكون سطوع المصابيح؟",
+                    options: [
+                        "ضعيف جداً",
+                        "جميعها لها نفس السطوع الكامل",
+                        "الأول ساطع والبقية خافتة",
+                        "تومض باستمرار"
+                    ],
+                    correct: 1,
+                    explanation: "🌟 في التوصيل على التوازي، كل مصباح يحصل على الجهد الكامل من البطارية، فتكون جميعها ساطعة بنفس القدر."
+                },
+                {
+                    q: "أي نوع من التوصيل أكثر أماناً واستخداماً في الأجهزة الكهربائية؟",
+                    options: [
+                        "التوالي",
+                        "التوازي",
+                        "كلاهما متساويان",
+                        "لا يوجد فرق"
+                    ],
+                    correct: 1,
+                    explanation: "✅ التوصيل على التوازي أكثر أماناً وعملية لأن تعطل جهاز واحد لا يؤثر على الأجهزة الأخرى."
+                },
+                {
+                    q: "في دائرة على التوالي تحتوي على 3 مصابيح، كم مساراً للتيار يوجد؟",
+                    options: [
+                        "مسار واحد فقط",
+                        "ثلاثة مسارات",
+                        "مساران",
+                        "لا يوجد مسار"
+                    ],
+                    correct: 0,
+                    explanation: "➡️ في التوصيل على التوالي، يوجد مسار واحد فقط يمر بجميع المكونات بالترتيب."
+                },
+                {
+                    q: "في دائرة على التوازي تحتوي على 3 مصابيح، كم مساراً للتيار يوجد؟",
+                    options: [
+                        "مسار واحد",
+                        "ثلاثة مسارات مستقلة",
+                        "مساران",
+                        "لا يوجد مسار"
+                    ],
+                    correct: 1,
+                    explanation: "🔀 في التوصيل على التوازي، يوجد مسار مستقل لكل مصباح، فالتيار يتفرع ويمر بكل مصباح على حدة."
+                }
+            ],
+            safety: [
+                {
+                    q: "لماذا يجب عدم لمس الأجهزة الكهربائية بأيدٍ مبللة؟",
+                    options: [
+                        "لأن الأجهزة قد تنزلق",
+                        "لأن الماء موصل جيد للكهرباء وقد يسبب صدمة كهربائية",
+                        "لأن الماء يتلف الأجهزة فقط",
+                        "لا توجد خطورة في ذلك"
+                    ],
+                    correct: 1,
+                    explanation: "⚡💧 الماء (خاصة الذي يحتوي على أملاح) موصل جيد للكهرباء، ولمس الأجهزة بأيدٍ مبللة قد يسبب صدمة كهربائية خطيرة جداً!"
+                },
+                {
+                    q: "ماذا يجب أن تفعلي قبل فصل أي جهاز كهربائي عن الكهرباء؟",
+                    options: [
+                        "سحب الجهاز بقوة",
+                        "إطفاء الجهاز أولاً ثم نزع القابس من المقبس",
+                        "قطع السلك مباشرة",
+                        "لا يوجد إجراء مطلوب"
+                    ],
+                    correct: 1,
+                    explanation: "🔌 يجب دائماً إطفاء الجهاز أولاً، ثم نزع القابس بلطف من المقبس لتجنب أي شرارة أو ضرر."
+                },
+                {
+                    q: "إذا رأيت سلكاً كهربائياً مكشوفاً (بدون عزل)، ماذا يجب أن تفعلي؟",
+                    options: [
+                        "لمسه للتأكد من خطورته",
+                        "إخبار شخص بالغ ولا تلمسيه أبداً",
+                        "قطعه بيدك",
+                        "تجاهله تماماً"
+                    ],
+                    correct: 1,
+                    explanation: "⚠️ السلك المكشوف خطير جداً! لا تلمسيه أبداً، وأخبري شخصاً بالغاً فوراً لإصلاحه بشكل آمن."
+                },
+                {
+                    q: "لماذا لا يجب العبث بالأجهزة الكهربائية أو محاولة إصلاحها بنفسك؟",
+                    options: [
+                        "لأنها معقدة فقط",
+                        "لأنها قد تسبب صدمة كهربائية خطيرة",
+                        "لأنها باهظة الثمن",
+                        "يمكن إصلاحها بسهولة"
+                    ],
+                    correct: 1,
+                    explanation: "⚡ الأجهزة الكهربائية تحتوي على أجزاء تحمل تياراً كهربائياً قوياً، والعبث بها قد يسبب صدمة كهربائية خطيرة جداً!"
+                },
+                {
+                    q: "ما هي أفضل طريقة لنزع القابس من المقبس؟",
+                    options: [
+                        "سحب السلك بقوة",
+                        "مسك القابس نفسه وسحبه بلطف",
+                        "استخدام أداة معدنية",
+                        "قطع السلك"
+                    ],
+                    correct: 1,
+                    explanation: "✋ دائماً امسكي القابس نفسه (وليس السلك) واسحبيه بلطف من المقبس لتجنب تلف السلك أو حدوث شرارة."
+                },
+                {
+                    q: "هل يجب إدخال أشياء معدنية (مثل المسامير) في فتحات المقبس الكهربائي؟",
+                    options: [
+                        "نعم، لا مشكلة في ذلك",
+                        "أبداً! هذا خطير جداً وقد يسبب صدمة كهربائية قاتلة",
+                        "فقط إذا كان المقبس مغلقاً",
+                        "نعم، للتنظيف"
+                    ],
+                    correct: 1,
+                    explanation: "🚫 أبداً لا تدخلي أي شيء في المقبس الكهربائي! المعادن موصلة للكهرباء وقد تسبب صدمة كهربائية قاتلة!"
+                }
+            ],
+            exam: [], // سيتم ملؤها من جميع الأسئلة
+            quick: [] // سيتم ملؤها من جميع الأسئلة
+        };
+
+        // Initialize
+        window.onload = function() {
+            // Prepare exam questions (all questions mixed)
+            questionsDatabase.exam = [
+                ...questionsDatabase.basics,
+                ...questionsDatabase.components,
+                ...questionsDatabase.circuits,
+                ...questionsDatabase.safety
+            ].sort(() => Math.random() - 0.5).slice(0, 20);
+
+            // Prepare quick challenge questions
+            questionsDatabase.quick = [
+                ...questionsDatabase.basics,
+                ...questionsDatabase.components,
+                ...questionsDatabase.circuits,
+                ...questionsDatabase.safety
+            ].sort(() => Math.random() - 0.5).slice(0, 15);
+
+            updateStats();
+        };
+
+        function startLevel(level) {
+            currentLevel = level;
+            questions = [...questionsDatabase[level]].sort(() => Math.random() - 0.5);
+            currentQuestionIndex = 0;
+            levelScore = 0;
+            correctAnswers = 0;
+            wrongAnswers = 0;
+            levelStartTime = Date.now();
+            
+            // Set time per question based on level
+            if (level === 'quick') {
+                timePerQuestion = 10;
+            } else if (level === 'exam') {
+                timePerQuestion = 25;
+            } else {
+                timePerQuestion = 30;
+            }
+
+            document.getElementById('level-selector').classList.add('hidden');
+            document.getElementById('question-screen').classList.remove('hidden');
+            
+            const levelNames = {
+                'basics': 'أساسيات الكهرباء',
+                'components': 'المكونات الكهربائية',
+                'circuits': 'أنواع التوصيل',
+                'safety': 'السلامة الكهربائية',
+                'exam': 'امتحان شامل',
+                'quick': 'تحدي السرعة'
+            };
+            document.getElementById('current-level').textContent = levelNames[level];
+            
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (currentQuestionIndex >= questions.length) {
+                showResults();
+                return;
+            }
+
+            const question = questions[currentQuestionIndex];
+            
+            // Update progress
+            const progressPercent = (currentQuestionIndex / questions.length) * 100;
+            document.getElementById('progress-bar').style.width = progressPercent + '%';
+            document.getElementById('progress-text').textContent = 
+                `السؤال ${currentQuestionIndex + 1} من ${questions.length}`;
+            document.getElementById('question-number').textContent = 
+                `السؤال ${currentQuestionIndex + 1}`;
+            document.getElementById('score-text').textContent = `النقاط: ${levelScore}`;
+
+            // Display question
+            document.getElementById('question-text').textContent = question.q;
+            document.getElementById('question-image').innerHTML = '';
+
+            // Display answers
+            const answersContainer = document.getElementById('answers-container');
+            answersContainer.innerHTML = '';
+
+            const letters = ['أ', 'ب', 'ج', 'د'];
+            question.options.forEach((option, index) => {
+                const answerDiv = document.createElement('div');
+                answerDiv.className = 'answer-option';
+                answerDiv.innerHTML = `
+                    <div class="answer-letter">${letters[index]}</div>
+                    <span>${option}</span>
+                `;
+                answerDiv.onclick = () => selectAnswer(index);
+                answersContainer.appendChild(answerDiv);
+            });
+
+            // Clear feedback
+            document.getElementById('feedback-container').innerHTML = '';
+            document.getElementById('next-btn').disabled = true;
+
+            // Start timer
+            startTimer();
+        }
+
+        function selectAnswer(selected) {
+            stopTimer();
+            
+            const question = questions[currentQuestionIndex];
+            const isCorrect = selected === question.correct;
+            const answers = document.querySelectorAll('.answer-option');
+            
+            // Disable all answers
+            answers.forEach(ans => ans.onclick = null);
+
+            // Mark selected answer
+            answers[selected].classList.add(isCorrect ? 'correct' : 'wrong');
+            
+            // Show correct answer if wrong
+            if (!isCorrect) {
+                answers[question.correct].classList.add('correct');
+            }
+
+            // Update score and stats
+            if (isCorrect) {
+                const points = currentLevel === 'quick' ? 15 : 10;
+                levelScore += points;
+                totalScore += points;
+                correctAnswers++;
+                
+                // Celebrate correct answer
+                createConfetti();
+            } else {
+                wrongAnswers++;
+            }
+
+            updateStats();
+
+            // Show feedback
+            const feedbackContainer = document.getElementById('feedback-container');
+            feedbackContainer.innerHTML = `
+                <div class="feedback-box ${isCorrect ? 'correct' : 'wrong'}">
+                    <div class="feedback-icon">${isCorrect ? '🎉' : '😔'}</div>
+                    <div class="feedback-title">${isCorrect ? 'إجابة صحيحة!' : 'إجابة خاطئة'}</div>
+                    <div class="feedback-explanation">${question.explanation}</div>
+                </div>
+            `;
+
+            document.getElementById('next-btn').disabled = false;
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            showQuestion();
+        }
+
+        function startTimer() {
+            timeLeft = timePerQuestion;
+            document.getElementById('timer-value').textContent = timeLeft;
+            document.getElementById('timer-display').classList.remove('timer-warning');
+
+            timer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer-value').textContent = timeLeft;
+
+                if (timeLeft <= 5) {
+                    document.getElementById('timer-display').classList.add('timer-warning');
+                }
+
+                if (timeLeft <= 0) {
+                    stopTimer();
+                    timeOut();
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timer);
+            document.getElementById('timer-display').classList.remove('timer-warning');
+        }
+
+        function timeOut() {
+            const question = questions[currentQuestionIndex];
+            const answers = document.querySelectorAll('.answer-option');
+            
+            // Disable all answers
+            answers.forEach(ans => ans.onclick = null);
+            
+            // Show correct answer
+            answers[question.correct].classList.add('correct');
+            
+            wrongAnswers++;
+            updateStats();
+
+            // Show timeout feedback
+            const feedbackContainer = document.getElementById('feedback-container');
+            feedbackContainer.innerHTML = `
+                <div class="feedback-box wrong">
+                    <div class="feedback-icon">⏰</div>
+                    <div class="feedback-title">انتهى الوقت!</div>
+                    <div class="feedback-explanation">${question.explanation}</div>
+                </div>
+            `;
+
+            document.getElementById('next-btn').disabled = false;
+        }
+
+        function updateStats() {
+            document.getElementById('total-score').textContent = totalScore;
+            
+            const total = correctAnswers + wrongAnswers;
+            if (total > 0) {
+                const percentage = Math.round((correctAnswers / total) * 100);
+                document.getElementById('success-rate').textContent = percentage + '%';
+            }
+        }
+
+        function showResults() {
+            stopTimer();
+            totalTimeTaken = Math.round((Date.now() - levelStartTime) / 1000);
+            
+            document.getElementById('question-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            const percentage = Math.round((correctAnswers / questions.length) * 100);
+
+            // Set emoji and message based on performance
+            let emoji, title, message;
+            if (percentage >= 90) {
+                emoji = '🏆';
+                title = 'ممتاز جداً!';
+                message = 'أنتِ خبيرة في الكهرباء! أداء رائع ومتميز! 🌟';
+                createMassiveConfetti();
+            } else if (percentage >= 75) {
+                emoji = '⭐';
+                title = 'رائع!';
+                message = 'أداء جيد جداً! استمري في التميز! 💪';
+                createConfetti();
+            } else if (percentage >= 60) {
+                emoji = '👍';
+                title = 'جيد!';
+                message = 'أداء جيد، لكن يمكنك التحسن أكثر بالمراجعة! 📚';
+            } else {
+                emoji = '📖';
+                title = 'حاولي مرة أخرى!';
+                message = 'المراجعة والممارسة ستساعدانك على التحسن! لا تستسلمي! 💪';
+            }
+
+            document.getElementById('result-emoji').textContent = emoji;
+            document.getElementById('result-title').textContent = title;
+            document.getElementById('result-score-display').textContent = `${levelScore} نقطة`;
+            document.getElementById('result-message').textContent = message;
+
+            document.getElementById('correct-count').textContent = correctAnswers;
+            document.getElementById('wrong-count').textContent = wrongAnswers;
+            document.getElementById('time-taken').textContent = formatTime(totalTimeTaken);
+            document.getElementById('final-percentage').textContent = percentage + '%';
+        }
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            if (mins > 0) {
+                return `${mins}د ${secs}ث`;
+            }
+            return `${secs}ث`;
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * window.innerWidth + 'px';
+                    confetti.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                    confetti.style.top = '-10px';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        function createMassiveConfetti() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * window.innerWidth + 'px';
+                    confetti.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                    confetti.style.top = '-10px';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 20);
+            }
+        }
+
+        function backToLevels() {
+            document.getElementById('question-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('level-selector').classList.remove('hidden');
+            
+            stopTimer();
+            document.getElementById('timer-value').textContent = '--';
+            document.getElementById('current-level').textContent = '-';
+        }
+
+        function restartLevel() {
+            document.getElementById('result-screen').classList.add('hidden');
+            startLevel(currentLevel);
+        }
+    </script>
+</body>
+</html>
